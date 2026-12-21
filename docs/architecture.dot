@@ -1,0 +1,41 @@
+digraph arch {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.35; ranksep=0.45; splines=polyline; newrank=true;
+  node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor="#E2F0D9", color="#548235", penwidth=1.4, margin="0.15,0.08"];
+  edge [fontname="Helvetica", fontsize=10, color="#404040"];
+
+  { rank=same; tlc [label="NYC TLC yellow taxi\nparquet file", fillcolor="#FFFFFF", color="#7F7F7F"];
+    prep [label="preprocess.py\n7 cleaning rules + report"];
+    clean[label="trips_clean.parquet\n(event table)"];
+    gen [label="generator.py\nfixed event rate, adds\nseq and event_ts_ms"]; }
+  tlc -> prep -> clean -> gen;
+
+  tin [label="Kafka topic  trips-in  (4 partitions)"];
+  gen -> tin;
+
+  { rank=same;
+    sm [label="Spark 3.5\nmicro-batch"]; sc [label="Spark 3.5\ncontinuous"];
+    fl [label="Flink 1.18\n(planned)", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"];
+    ks [label="Kafka Streams\n(planned)", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"]; }
+  tin -> sm; tin -> sc; tin -> fl [style=dashed]; tin -> ks [style=dashed];
+
+  tout [label="Kafka topic  trips-out  (LogAppendTime)"];
+  sm -> tout; sc -> tout; fl -> tout [style=dashed]; ks -> tout [style=dashed];
+
+  { rank=same;
+    mon [label="backlog.py\nbacklog = events in trips-in\nminus events in trips-out"];
+    mea [label="measure.py\nmissing, repeated events,\nlatency from append time"];
+    res [label="CPU / memory sampling\n(planned)", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"]; }
+  tout -> mon; tout -> mea; tin -> mon [style=dotted, constraint=false];
+
+  run [label="runner.py\nstarts generator, raises the rate step by step,\nstops at the first rate that is not sustainable"];
+  mon -> run; mea -> run; res -> run [style=dashed];
+
+  { rank=same;
+    csv [label="results/raw/runs.csv"];
+    ana [label="analysis.py\ncapacity and demand tables, figures"]; }
+  run -> csv -> ana;
+
+  legend [shape=plaintext, style="", label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#E2F0D9">implemented; tested without Kafka, Kafka I/O not yet run</td><td bgcolor="#EDEDED">planned (dashed)</td></tr></table>>];
+  ana -> legend [style=invis];
+}

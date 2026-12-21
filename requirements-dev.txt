@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8.0
+# Only needed to run tests/test_spark.py on the host (needs Java 8/11/17 installed). Spark itself
+# runs in the Docker image apache/spark:3.5.3-python3, so the version is pinned to match.
+pyspark==3.5.3

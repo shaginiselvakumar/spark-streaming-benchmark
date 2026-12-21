@@ -1,0 +1,23 @@
+digraph flow {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.3; ranksep=0.35;
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#E2F0D9", color="#548235", penwidth=1.4];
+  edge [fontname="Helvetica", fontsize=10, color="#404040"];
+
+  a [label="1. Download one month of TLC yellow-taxi data"];
+  b [label="2. Clean and sort trips (preprocess.py)\nwrite cleaning report"];
+  c [label="3. Reset Kafka topics, start engine with N cores"];
+  d [label="4. Set event rate r (lowest first)"];
+  e [label="5. Run generator for one step\nsample backlog every second"];
+  f [label="6. Wait for the engine to drain, read output topic\ncount missing and repeated events, latency"];
+  g [label="7. Backlog flat after warm-up\nand generator kept its rate?", shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000"];
+  h [label="Record r as sustainable\nraise r"];
+  i [label="Record r as not sustainable\ncapacity(N) = last sustainable r"];
+  j [label="8. Next N (1, 2, 4 ...) and next engine / mode"];
+  k [label="9. Failure test: kill the engine at a steady rate,\nrestart, check output for loss and duplicates", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"];
+  l [label="10. analysis.py: capacity and demand tables,\nfigures, comparison of engines", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"];
+
+  a -> b -> c -> d -> e -> f -> g;
+  g -> h [label="yes"]; h -> d [label="next rate"];
+  g -> i [label="no"]; i -> j; j -> c [label="repeat"];
+  j -> k [style=dashed]; k -> l [style=dashed];
+}

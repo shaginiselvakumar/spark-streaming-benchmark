@@ -1,0 +1,7 @@
+# Runs on the Windows host (Python 3.10, 3.11 or 3.12). Spark, Kafka and Flink run in Docker.
+pandas>=2.1
+pyarrow>=14
+numpy>=1.26
+matplotlib>=3.8
+pyyaml>=6.0
+confluent-kafka>=2.3

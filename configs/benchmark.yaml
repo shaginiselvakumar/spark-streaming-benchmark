@@ -1,0 +1,12 @@
+# Default parameters for `python -m bd31.runner --config configs/benchmark.yaml ...`
+# Command-line arguments override these values.
+bootstrap: localhost:9094
+in_topic: trips-in
+out_topic: trips-out
+input: data/processed/trips_clean.parquet
+results: results/raw/runs.csv
+step_duration: 60     # seconds of load per step
+warmup: 15            # seconds ignored at the start of each step when judging the backlog
+drain_s: 10           # seconds to wait after the generator stops
+# Rates (events/s) are NOT fixed here yet: they depend on what the laptop can sustain.
+# Find them with the pilot runs in PROGRESS.md (item I-6) and then add `rates: "..."`.
