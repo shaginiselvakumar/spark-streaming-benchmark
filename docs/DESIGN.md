@@ -41,3 +41,30 @@ Latency here includes Kafka and client overheads and is only comparable between 
 * 16 GB RAM: Kafka 1.5 GB + Spark 4 GB + Windows/WSL2. WSL2 memory should be capped (about 8 GB) in `.wslconfig`.
 * Python generator speed on Windows may limit the highest load; check `generator_behind`.
 * Thermal throttling of a gaming laptop can change results between runs; repeat runs and keep the power plan fixed.
+
+## 8. Flink and Kafka Streams (added)
+Both run as one JVM in the `bd31-java` container (Java 11), like Spark's `local[N]`: Flink in its local mini cluster with
+parallelism N, Kafka Streams with N stream threads. The query is written once for the JVM (`TripTransform.java`).
+**Parity check:** `tests/make_golden.py` runs 17 inputs (normal trips, zero distance, zero fare, zero/negative duration,
+rounding cases, missing fields, bad timestamps, malformed input) through the Spark query and stores the output;
+the Java build must reproduce it exactly (verified for `TripTransform` outside Maven; the full Maven build is still to be run).
+
+Delivery guarantee: all engines are run at-least-once (Spark Kafka sink, Flink sink AT_LEAST_ONCE, Kafka Streams default).
+Exactly-once variants of Flink and Kafka Streams are possible but make topic offsets include transaction markers, so
+the backlog and the output reader would have to change; they are left for later.
+
+Parallelism is limited by the 4 partitions of the input topic, so cores 1, 2 and 4 are the meaningful settings.
+
+## 9. Failure test
+SIGKILL of the engine's container at a steady rate, container and job restarted with the same checkpoint / group id.
+Reported: missing and repeated events, outage (last output before the crash to first output after), and time from
+restart to first output. The restart time includes JVM/Spark start-up, so it measures the whole recovery, not only the engine's own logic.
+
+## 10. Resource demand
+`docker stats` of the engine container every ~2 s during each step: mean and maximum CPU (percent of one core) and memory.
+Coarse by design; short spikes are not seen.
+
+## 11. Run order and fairness
+The sweep repeats the whole engine/core grid in the OUTER loop so that heat and background load affect all engines alike.
+Each run uses new topics, a new checkpoint directory and a new consumer group. Readiness is tested with marker events
+whose sequence numbers are negative, outside every measured range.

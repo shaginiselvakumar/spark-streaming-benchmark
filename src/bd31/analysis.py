@@ -23,19 +23,34 @@ def valid_rows(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def capacity_table(df: pd.DataFrame) -> pd.DataFrame:
+    """Highest sustainable rate per repetition, then median / min / max over the repetitions."""
     ok = valid_rows(df)
-    ok = ok[ok["sustainable"]]
-    t = (ok.groupby(["engine", "mode", "instances"])["target_rate"].max()
-           .rename("max_sustainable_rate").reset_index())
+    ok = ok[ok["sustainable"]].copy()
+    if "repeat" not in ok:
+        ok["repeat"] = 1
+    per_rep = (ok.groupby(["engine", "mode", "instances", "repeat"])["target_rate"].max().rename("cap").reset_index())
+    t = (per_rep.groupby(["engine", "mode", "instances"])["cap"]
+         .agg(max_sustainable_rate="median", min_rate="min", max_rate="max", n_repeats="count").reset_index())
     return t.sort_values(["engine", "mode", "instances"]).reset_index(drop=True)
 
 
 def demand_table(df: pd.DataFrame) -> pd.DataFrame:
+    """For each rate: the smallest number of instances at which at least half of the valid repetitions were sustainable."""
     ok = valid_rows(df)
-    ok = ok[ok["sustainable"]]
-    t = (ok.groupby(["engine", "mode", "target_rate"])["instances"].min()
-           .rename("min_instances").reset_index())
+    g = (ok.groupby(["engine", "mode", "instances", "target_rate"])["sustainable"].mean().rename("share").reset_index())
+    g = g[g["share"] >= 0.5]
+    t = (g.groupby(["engine", "mode", "target_rate"])["instances"].min().rename("min_instances").reset_index())
     return t.sort_values(["engine", "mode", "target_rate"]).reset_index(drop=True)
+
+
+def failure_table(path) -> pd.DataFrame:
+    """One row per engine and core count: worst missing / repeated counts and median outage over the failure tests."""
+    f = pd.read_csv(path)
+    f = f[f["status"].isin(["ok", "no_recovery"])]
+    return (f.groupby(["engine", "mode", "instances"])
+             .agg(tests=("status", "count"), max_missing=("missing", "max"), max_duplicates=("duplicates", "max"),
+                  median_outage_ms=("outage_ms", "median"), not_recovered=("status", lambda s: int((s == "no_recovery").sum())))
+             .reset_index())
 
 
 def summary(df: pd.DataFrame) -> dict:
@@ -51,7 +66,8 @@ def plot_capacity(cap: pd.DataFrame, out_png: Path):
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6, 4))
     for (engine, mode), g in cap.groupby(["engine", "mode"]):
-        ax.plot(g["instances"], g["max_sustainable_rate"], marker="o", label=f"{engine} ({mode})")
+        ax.errorbar(g["instances"], g["max_sustainable_rate"], marker="o", capsize=3, label=f"{engine} ({mode})",
+                    yerr=[g["max_sustainable_rate"] - g["min_rate"], g["max_rate"] - g["max_sustainable_rate"]])
     ax.set_xlabel("instances (cores)")
     ax.set_ylabel("max sustainable load (events/s)")
     ax.set_title("Load capacity against instances")
@@ -68,6 +84,7 @@ def main():
     p.add_argument("--results", default="results/raw/runs.csv")
     p.add_argument("--out-dir", default="results/processed")
     p.add_argument("--fig-dir", default="results/figures")
+    p.add_argument("--failures", default="results/raw/failures.csv")
     args = p.parse_args()
     df = load(args.results)
     out = Path(args.out_dir)
@@ -79,6 +96,10 @@ def main():
     print(cap.to_string(index=False))
     if len(cap):
         plot_capacity(cap, Path(args.fig_dir) / "capacity_vs_instances.png")
+    if Path(args.failures).exists():
+        ft = failure_table(args.failures)
+        ft.to_csv(out / "failures_summary.csv", index=False)
+        print(ft.to_string(index=False))
 
 
 if __name__ == "__main__":

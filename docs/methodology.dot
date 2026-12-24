@@ -13,11 +13,11 @@ digraph flow {
   h [label="Record r as sustainable\nraise r"];
   i [label="Record r as not sustainable\ncapacity(N) = last sustainable r"];
   j [label="8. Next N (1, 2, 4 ...) and next engine / mode"];
-  k [label="9. Failure test: kill the engine at a steady rate,\nrestart, check output for loss and duplicates", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"];
-  l [label="10. analysis.py: capacity and demand tables,\nfigures, comparison of engines", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"];
+  k [label="9. Failure test: kill the engine at a steady rate,\nrestart, check output for loss and duplicates", fillcolor="#FFF2CC", color="#BF9000"];
+  l [label="10. analysis.py: capacity and demand tables,\nfigures, comparison of engines", fillcolor="#FFF2CC", color="#BF9000"];
 
   a -> b -> c -> d -> e -> f -> g;
   g -> h [label="yes"]; h -> d [label="next rate"];
   g -> i [label="no"]; i -> j; j -> c [label="repeat"];
-  j -> k [style=dashed]; k -> l [style=dashed];
+  j -> k; k -> l;
 }

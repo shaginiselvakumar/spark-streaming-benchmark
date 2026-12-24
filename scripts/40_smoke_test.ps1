@@ -1,19 +1,12 @@
-# First end-to-end check: generator -> Kafka -> Spark (micro-batch or continuous) -> Kafka -> loss/duplicate check.
-# Prerequisites: 00_setup, 10_start_kafka, 20_preprocess (or a synthetic file, see README).
-param([ValidateSet("micro-batch", "continuous")][string]$Mode = "micro-batch", [int]$Rate = 1000, [int]$Seconds = 30)
+# End-to-end check of one engine: resets the topics, starts the engine, sends events, checks the output
+# for missing and repeated events, stops the engine. (Python does the orchestration; the earlier
+# PowerShell-job version was replaced because it failed on cleanup.)
+#   .\scripts\40_smoke_test.ps1 -Engine spark-microbatch -Cores 2 -Rate 1000 -Seconds 30
+#   engines: spark-microbatch | spark-continuous | flink | kstreams
+param([string]$Engine = "spark-microbatch", [int]$Cores = 2, [int]$Rate = 1000, [int]$Seconds = 30)
 $ErrorActionPreference = "Stop"
 $env:PYTHONPATH = "src"
-& "$PSScriptRoot\10_start_kafka.ps1"
-$job = Start-Job -ScriptBlock {
-    param($root, $mode, $secs)
-    Set-Location $root
-    & "$root\scripts\30_run_spark.ps1" -Mode $mode -Cores 2 -Duration ($secs + 90)
-} -ArgumentList (Get-Location).Path, $Mode, $Seconds
-Write-Host "Spark is starting (first run downloads the Kafka connector, allow 1-2 minutes)..."
-Start-Sleep -Seconds 75
-.\.venv\Scripts\python.exe -m bd31.generator --rate $Rate --duration $Seconds --bootstrap localhost:9094 --stats-out results\raw\smoke_stats.json
-Start-Sleep -Seconds 15
-$last = (Get-Content results\raw\smoke_stats.json | ConvertFrom-Json).last_seq
-.\.venv\Scripts\python.exe -m bd31.measure --bootstrap localhost:9094 --topic trips-out --first-seq 0 --last-seq $last | Tee-Object -FilePath results\raw\smoke_check.json
-Stop-Job $job; Receive-Job $job | Select-Object -Last 15; Remove-Job $job -Force
-docker compose exec -T spark pkill -f spark_job.py 2>$null
+docker compose up -d kafka
+Start-Sleep -Seconds 10
+.\.venv\Scripts\python.exe -m bd31.sweep --smoke --engines $Engine --cores $Cores --rate $Rate --seconds $Seconds --results results\raw\smoke.csv
+Write-Host "Row appended to results\raw\smoke.csv ; engine log in results\logs\"

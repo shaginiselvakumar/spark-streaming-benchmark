@@ -2,41 +2,39 @@
 
 Legend: DONE = implemented and checked as described; CODE = written, not yet run on the laptop; TODO.
 
-## A. Initial record submission (two-day deadline)
+## A. Initial record submission
 | # | Item | Status | Note |
 |---|---|---|---|
-| R1 | Problem identification | DONE | In the Word record, based on the literature survey |
-| R2 | Methodology, block diagram, description | DONE | docs/architecture.png, docs/methodology_flow.png |
-| R3 | Dataset link, description, preprocessing | DONE | NYC TLC yellow taxi; preprocessing code tested on a synthetic file; real file not yet processed |
-| R4 | Experimental setup | DONE | Hardware as given; software versions are pinned but not yet run on the laptop |
-| R5 | Results and discussion | PENDING | No benchmark results yet; only implementation checks are reported |
-| R6 | Limitations, conclusion | DONE | |
-| R7 | GitHub link with committed version | NEEDS YOU | Push this repository and paste the URL and commit hash in the record |
+| R1-R4, R6 | Problem ID, methodology, dataset, set-up, limitations, conclusion | DONE | In the Word record |
+| R5 | Results and discussion | PARTIAL | Micro-batch smoke test reported; no benchmark results yet |
+| R7 | GitHub link and commit | PARTIAL | Repository pushed (a2790bb); script fix not yet committed |
 
 ## B. Implementation
 | # | Item | Status | Note |
 |---|---|---|---|
-| I-1 | Dataset preprocessing (7 rules, report) | DONE | 3 unit tests + CLI test |
-| I-2 | Workload generator with rate control, seq, timestamps | DONE | Pacing and flagging tested; Kafka sink not run |
-| I-3 | Spark job, micro-batch and continuous | DONE | Both modes run with the built-in rate source in a Linux test environment; Kafka I/O not run |
-| I-4 | Docker Compose for Kafka and Spark on Windows | CODE | Needs a first run on the laptop |
-| I-5 | Backlog sampler, sustainable test, output checker | DONE (logic) | Offset reading and topic reading not run against Kafka |
-| I-6 | Step-load runner | DONE (logic) | Search logic tested; pilot runs needed to pick rates and thresholds |
-| I-7 | Analysis tables and figure | DONE | Tested on a made-up CSV (test data only) |
-| I-8 | Smoke test script | CODE | Run it and send me the output |
-| I-9 | Flink job (1.18) | TODO | |
-| I-10 | Kafka Streams job | TODO | |
-| I-11 | CPU and memory sampling (`docker stats`) | TODO | |
-| I-12 | Failure test (kill engine, count loss and duplicates) | TODO | |
-| I-13 | Stateful (windowed) workload | TODO | |
+| I-1 | Dataset preprocessing | DONE | Run on the real January 2024 file (2,964,624 -> 2,867,768 rows; 500,000 used) |
+| I-2 | Workload generator | DONE | Used in the smoke test (998.6 events/s achieved for a 1,000 target) |
+| I-3 | Spark job, micro-batch and continuous | DONE (micro-batch); CODE (continuous with Kafka) | Micro-batch: 30,000/30,000, no loss or repeats |
+| I-4 | Docker Compose: Kafka, Spark | DONE | Used on the laptop; Java container added (CODE) |
+| I-5 | Backlog sampler and sustainable test | CODE | Logic tested; first real use is the pilot |
+| I-6 | Step-load runner (+ repeats, CPU/memory) | CODE | Search logic tested; Kafka part not yet run |
+| I-7 | Analysis (repeats, demand, failures) | DONE | Tested on made-up CSV files only |
+| I-8 | Smoke test in Python (`bd31.sweep --smoke`) | CODE | Replaces the failing PowerShell version |
+| I-9 | Flink 1.18 job | CODE | Shared query verified against Spark's output; Maven build not yet run |
+| I-10 | Kafka Streams job | CODE | Same |
+| I-11 | CPU and memory sampling | CODE | Parser tested; `docker stats` not yet run |
+| I-12 | Failure test | CODE | Orchestration and metrics tested with fakes; not yet run |
+| I-13 | Sweep automation | CODE | |
+| I-14 | Stateful (windowed) workload | TODO | |
 
 ## C. Final project
 | # | Item | Status |
 |---|---|---|
-| F-1 | Pilot runs to choose rates and thresholds | TODO |
-| F-2 | Full sweep: Spark micro-batch, Spark continuous, Flink, Kafka Streams; 1, 2, 4 cores; repeated | TODO |
-| F-3 | Failure and exactly-once checks | TODO |
-| F-4 | Analysis, figures, discussion | TODO |
-| F-5 | Final report and viva material | TODO |
+| F-1 | Build engines jar, smoke-test all four engines | TODO (next, on the laptop) |
+| F-2 | Pilot runs: choose rates, check thresholds | TODO |
+| F-3 | Full sweep, 1/2/4 cores, repeated | TODO |
+| F-4 | Failure tests for all engines | TODO |
+| F-5 | Analysis, figures, discussion | TODO |
+| F-6 | Final report and viva material | TODO |
 
-Test status when this file was written: 18 fast tests and 3 Spark tests pass in a Linux development environment (Python 3.12, Java 21, PySpark 3.5.3). They have not yet been run on the Windows laptop.
+Tests: 32 pass in the Linux development environment (Python 3.12, Java 21, PySpark 3.5.3); the 18 original fast tests also pass on the laptop.

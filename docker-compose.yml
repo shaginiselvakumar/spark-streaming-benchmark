@@ -1,6 +1,5 @@
-# Kafka (single broker, KRaft) and a Spark container for the laptop set-up.
-# Memory is capped on purpose: the laptop has 16 GB in total and Windows needs most of one half.
-# Not yet started on the target laptop: see PROGRESS.md (item I-4).
+# Kafka (single broker, KRaft), a Spark container and a Java container (Flink and Kafka Streams jobs).
+# Memory is capped on purpose: the laptop has 16 GB in total. Only one engine container is busy at a time.
 services:
   kafka:
     image: apache/kafka:3.7.0
@@ -31,9 +30,25 @@ services:
     working_dir: /opt/bd31
     volumes:
       - .:/opt/bd31
+      - ckpt:/ckpt                   # Spark checkpoints survive a container kill (failure test)
     environment:
       PYTHONPATH: /opt/bd31/src
     cpus: "${SPARK_CPUS:-4}"
     mem_limit: 4g
     depends_on:
       - kafka
+
+  java:
+    image: eclipse-temurin:11-jre
+    container_name: bd31-java
+    command: ["sleep", "infinity"]
+    working_dir: /opt/bd31
+    volumes:
+      - .:/opt/bd31
+    cpus: "${JAVA_CPUS:-4}"
+    mem_limit: 3g
+    depends_on:
+      - kafka
+
+volumes:
+  ckpt:

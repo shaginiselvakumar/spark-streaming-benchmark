@@ -25,26 +25,32 @@ def analyze_records(records, first_seq: int, last_seq: int) -> dict:
         except (ValueError, KeyError, TypeError):
             bad += 1
             continue
+        if not first_seq <= seq <= last_seq:
+            continue
         seen[seq] = seen.get(seq, 0) + 1
         latencies.append(append_ts - ts)
     expected = last_seq - first_seq + 1
     in_range = [s for s in seen if first_seq <= s <= last_seq]
     duplicates = sum(c - 1 for s, c in seen.items() if c > 1 and first_seq <= s <= last_seq)
-    lat = np.array(latencies, dtype=float) if latencies else np.array([np.nan])
+    p50, p95, p99, maximum = (np.percentile(latencies, [50, 95, 99, 100]) if latencies else [float("nan")] * 4)
     return {
         "expected": expected, "received_unique": len(in_range),
         "missing": expected - len(in_range), "duplicates": int(duplicates), "unparseable": bad,
-        "latency_p50_ms": float(np.nanpercentile(lat, 50)), "latency_p95_ms": float(np.nanpercentile(lat, 95)),
-        "latency_p99_ms": float(np.nanpercentile(lat, 99)), "latency_max_ms": float(np.nanmax(lat)),
+        "latency_p50_ms": float(p50), "latency_p95_ms": float(p95),
+        "latency_p99_ms": float(p99), "latency_max_ms": float(maximum),
     }
 
 
-def read_topic(bootstrap: str, topic: str, expected: int, timeout_s: float = 60.0):
-    """Read a whole topic from the beginning until `expected` records or no new data for 10 s."""
+def read_topic(bootstrap: str, topic: str, expected: int, timeout_s: float = 60.0, offsets=None):
+    """Read a whole topic from the beginning until idle for 10 s or the deadline."""
     from confluent_kafka import Consumer, KafkaError
     c = Consumer({"bootstrap.servers": bootstrap, "group.id": f"bd31-measure-{int(time.time())}",
                   "auto.offset.reset": "earliest", "enable.auto.commit": False})
-    c.subscribe([topic])
+    if offsets is None:
+        c.subscribe([topic])
+    else:
+        from confluent_kafka import TopicPartition
+        c.assign([TopicPartition(topic, pid, start) for pid, start in offsets.items()])
     out, last_new, deadline = [], time.time(), time.time() + timeout_s
     try:
         while time.time() < deadline and time.time() - last_new < 10:
@@ -57,8 +63,6 @@ def read_topic(bootstrap: str, topic: str, expected: int, timeout_s: float = 60.
                 continue
             out.append((msg.timestamp()[1], msg.value()))
             last_new = time.time()
-            if len(out) >= expected * 2:      # duplicates can make the topic longer than expected
-                break
     finally:
         c.close()
     return out

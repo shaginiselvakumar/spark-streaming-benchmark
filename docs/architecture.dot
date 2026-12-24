@@ -13,29 +13,29 @@ digraph arch {
   gen -> tin;
 
   { rank=same;
-    sm [label="Spark 3.5\nmicro-batch"]; sc [label="Spark 3.5\ncontinuous"];
-    fl [label="Flink 1.18\n(planned)", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"];
-    ks [label="Kafka Streams\n(planned)", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"]; }
-  tin -> sm; tin -> sc; tin -> fl [style=dashed]; tin -> ks [style=dashed];
+    sm [label="Spark 3.5\nmicro-batch"]; sc [label="Spark 3.5\ncontinuous\n(not yet run with Kafka)", fillcolor="#FFF2CC", color="#BF9000"];
+    fl [label="Flink 1.18\n(written, not yet run)", fillcolor="#FFF2CC", color="#BF9000"];
+    ks [label="Kafka Streams\n(written, not yet run)", fillcolor="#FFF2CC", color="#BF9000"]; }
+  tin -> sm; tin -> sc; tin -> fl; tin -> ks;
 
   tout [label="Kafka topic  trips-out  (LogAppendTime)"];
-  sm -> tout; sc -> tout; fl -> tout [style=dashed]; ks -> tout [style=dashed];
+  sm -> tout; sc -> tout; fl -> tout; ks -> tout;
 
   { rank=same;
-    mon [label="backlog.py\nbacklog = events in trips-in\nminus events in trips-out"];
+    mon [label="backlog.py\nbacklog = events in trips-in\nminus events in trips-out", fillcolor="#FFF2CC", color="#BF9000"];
     mea [label="measure.py\nmissing, repeated events,\nlatency from append time"];
-    res [label="CPU / memory sampling\n(planned)", fillcolor="#EDEDED", color="#7F7F7F", style="rounded,filled,dashed"]; }
+    res [label="resources.py\nCPU / memory (docker stats)\n(written, not yet run)", fillcolor="#FFF2CC", color="#BF9000"]; }
   tout -> mon; tout -> mea; tin -> mon [style=dotted, constraint=false];
 
-  run [label="runner.py\nstarts generator, raises the rate step by step,\nstops at the first rate that is not sustainable"];
-  mon -> run; mea -> run; res -> run [style=dashed];
+  run [label="runner.py + sweep.py\nstarts engine and generator, raises the rate step by step,\nstops at the first rate that is not sustainable", fillcolor="#FFF2CC", color="#BF9000"];
+  mon -> run; mea -> run; res -> run;
 
   { rank=same;
     csv [label="results/raw/runs.csv"];
-    ana [label="analysis.py\ncapacity and demand tables, figures"]; }
+    ana [label="analysis.py\ncapacity, demand, failure tables, figures", fillcolor="#FFF2CC", color="#BF9000"]; }
   run -> csv -> ana;
 
   legend [shape=plaintext, style="", label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
-    <tr><td bgcolor="#E2F0D9">implemented; tested without Kafka, Kafka I/O not yet run</td><td bgcolor="#EDEDED">planned (dashed)</td></tr></table>>];
+    <tr><td bgcolor="#E2F0D9">implemented and run</td><td bgcolor="#FFF2CC">written, not yet run on the laptop</td></tr></table>>];
   ana -> legend [style=invis];
 }

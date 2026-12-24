@@ -51,3 +51,9 @@ def test_rate_is_kept_and_slow_sink_is_flagged():
             super().send(payload)
     st2 = generator.run(_bodies(), SlowSink(), rate=5000, duration_s=1.0)
     assert st2.generator_behind
+
+
+def test_readiness_marker_is_valid_json_and_outside_measured_range():
+    from bd31.orchestrate import READY_BODY, READY_SEQ_START
+    ev = json.loads(generator.make_payload(READY_BODY, READY_SEQ_START, 123))
+    assert list(ev) == EVENT_FIELDS and ev["seq"] < 0

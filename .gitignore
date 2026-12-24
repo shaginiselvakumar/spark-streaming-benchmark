@@ -9,3 +9,5 @@ data/processed/*
 results/figures/*.tmp
 .env
 *.log
+engines/target/
+results/logs/

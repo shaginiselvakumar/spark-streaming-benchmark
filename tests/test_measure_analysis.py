@@ -34,9 +34,10 @@ e,t,spark,micro-batch,2,2000,2000,60,True,0,10,False,120000,0,0,100,300,failed,b
 def test_capacity_and_demand_tables_use_only_valid_rows():
     df = analysis.load(io.StringIO(CSV))
     cap = analysis.capacity_table(df)
-    assert cap.to_dict("records") == [
-        {"engine": "spark", "mode": "micro-batch", "instances": 1, "max_sustainable_rate": 500.0},
-        {"engine": "spark", "mode": "micro-batch", "instances": 2, "max_sustainable_rate": 1000.0}]
+    got = cap[["engine", "mode", "instances", "max_sustainable_rate", "n_repeats"]].to_dict("records")
+    assert got == [
+        {"engine": "spark", "mode": "micro-batch", "instances": 1, "max_sustainable_rate": 500.0, "n_repeats": 1},
+        {"engine": "spark", "mode": "micro-batch", "instances": 2, "max_sustainable_rate": 1000.0, "n_repeats": 1}]
     dem = analysis.demand_table(df)
     assert dem[dem.target_rate == 1000].min_instances.iloc[0] == 2
     s = analysis.summary(df)
@@ -58,3 +59,18 @@ def test_preprocess_cli_end_to_end_on_synthetic_file(tmp_path):
     rep = json.loads(out.with_suffix(".report.json").read_text())
     assert rep["rows_in"] == 2000 and rep["rows_out"] == len(clean) and 0 < len(clean) < 2000
     assert clean["seq"].is_unique if "seq" in clean else True
+
+
+def test_capacity_aggregates_repetitions_and_demand_needs_half_of_them():
+    header = CSV.splitlines()[0].replace("instances,", "instances,repeat,")
+    def row(rep, inst, rate, ok):
+        return f"x,t,spark,micro-batch,{inst},{rep},{rate},{rate},60,{ok},0,0,False,1,0,0,1,1,ok,"
+    body = "\n".join([row(1, 2, 1000, True), row(1, 2, 2000, False), row(2, 2, 1000, True), row(2, 2, 2000, True),
+                      row(3, 2, 1000, True), row(3, 2, 2000, False), row(1, 4, 2000, True), row(2, 4, 2000, True)])
+    df = analysis.load(io.StringIO(header + "\n" + body + "\n"))
+    cap = analysis.capacity_table(df).set_index("instances")
+    assert cap.loc[2, "max_sustainable_rate"] == 1000 and cap.loc[2, "min_rate"] == 1000 and cap.loc[2, "max_rate"] == 2000
+    assert cap.loc[2, "n_repeats"] == 3 and cap.loc[4, "max_sustainable_rate"] == 2000
+    dem = analysis.demand_table(df)
+    assert dem[dem.target_rate == 2000].min_instances.iloc[0] == 4     # 2 cores: only 1 of 3 repeats sustained 2000
+    assert dem[dem.target_rate == 1000].min_instances.iloc[0] == 2
