@@ -54,7 +54,13 @@ def build_query(spark, args):
     else:
         raw = rate_source_json(spark, args.rate)
 
-    out = parse_and_transform(raw)
+    if args.workload == "window":
+        from bd31.windows import stream_windows
+        if args.mode != "micro-batch":
+            raise ValueError("Window aggregation requires micro-batch")
+        out = stream_windows(raw)
+    else:
+        out = parse_and_transform(raw)
 
     writer = out.writeStream
     if args.sink == "kafka":
@@ -77,6 +83,7 @@ def build_query(spark, args):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--mode", choices=["micro-batch", "continuous"], required=True)
+    p.add_argument("--workload", choices=["map", "window"], default="map")
     p.add_argument("--source", choices=["kafka", "rate"], default="kafka")
     p.add_argument("--sink", choices=["kafka", "console"], default="kafka")
     p.add_argument("--bootstrap", default="kafka:9092")

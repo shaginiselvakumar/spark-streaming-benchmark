@@ -31,3 +31,15 @@ def test_incomplete_ready_fails(monkeypatch):
     monkeypatch.setattr(orchestrate, "time", SimpleNamespace(time=lambda:next(ticks), sleep=lambda _:None))
     with pytest.raises(TimeoutError, match="5/10"):
         orchestrate.wait_ready("local", "in", "out", timeout_s=3)
+
+
+def test_grid_does_not_use_overloaded_generator():
+    from bd31.campaign import grid
+    valid = dict(status="ok", generator_behind="False", sustainable="True", target_rate="2000")
+    invalid = dict(valid, generator_behind="True", target_rate="16000")
+    assert grid([valid, invalid]) == [250, 500, 1000, 2000, 4000]
+
+
+def test_outage_excludes_inflight_output():
+    from bd31.failure_test import outage_metrics
+    assert outage_metrics([900, 1001, 3200], 1000, 3000)["restart_to_first_output_ms"] == 200

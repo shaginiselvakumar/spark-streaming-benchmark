@@ -35,6 +35,12 @@ def main():
 
     for engine in ENGINES:
         run("sweep", "--smoke", "--engines", engine, "--cores", 2, "--results", folder/"smoke.csv")
+    subprocess.run(["docker","compose","up","-d","spark"], check=True)
+    with (folder/"window.log").open("w") as log:
+        check = subprocess.run(["docker","compose","exec","-T","spark","/opt/spark/bin/spark-submit",
+                                "/opt/bd31/src/bd31/window_check.py"], stdout=log, stderr=subprocess.STDOUT)
+    if check.returncode:
+        print("Window validation failed. See window.log. Continuing independent stateless tests.", flush=True)
     for engine in ENGINES:
         run("sweep", "--engines", engine, "--cores", 1, "--rates", ",".join(map(str,PILOT)),
             "--step-duration", 30, "--warmup", 10, "--results", folder/"pilot.csv")
@@ -49,6 +55,18 @@ def main():
         "--rates", ",".join(map(str,rates)), "--results", folder/"runs.csv")
     run("analysis", "--results", folder/"runs.csv", "--failures", folder/"failures.csv",
         "--out-dir", folder/"tables", "--fig-dir", folder/"figures")
+    import pandas as pd
+    frames = []
+    for path in sorted(folder.glob("trigger_*.csv")):
+        frame = pd.read_csv(path)
+        frame["trigger_ms"] = int(path.stem.split("_")[-1])
+        frames.append(frame)
+    all_triggers = pd.concat(frames)
+    good = all_triggers[(all_triggers.status == "ok") & (all_triggers.generator_behind == False)
+                        & (all_triggers.missing == 0) & (all_triggers.duplicates == 0)]
+    good.groupby("trigger_ms").agg(valid_runs=("experiment_id","size"),
+        median_p50_ms=("latency_p50_ms","median"), median_p99_ms=("latency_p99_ms","median"),
+        median_backlog=("final_backlog","median")).to_csv(folder/"tables"/"triggers.csv")
     print("Finished. Review failed rows and censored rates before reporting.", flush=True)
 
 

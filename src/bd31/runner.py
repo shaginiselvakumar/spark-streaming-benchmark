@@ -117,6 +117,8 @@ class StepRunner:
                 raise holder["error"]
             time.sleep(cfg.drain_s)
             stats = holder["stats"]
+            if stats.delivery_errors:
+                raise RuntimeError(f"{stats.delivery_errors} input delivery errors")
             ok, det = is_sustainable(samples, rate, warmup_s=cfg.warmup)
             recs = read_topic(cfg.bootstrap, cfg.out_topic, stats.sent, timeout_s=cfg.drain_s + 30, offsets=offsets)
             m = analyze_records(recs, stats.first_seq, stats.last_seq)

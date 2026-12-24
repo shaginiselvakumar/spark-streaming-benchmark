@@ -3,12 +3,15 @@
 Big Data Analytics project, Team 31. The project measures how many events per second Spark Structured
 Streaming (micro-batch and continuous mode) can sustain for a given number of instances, and compares it with
 Flink and Kafka Streams, using the load-capacity / resource-demand idea of the Theodolite method.
-The base paper is Tahir et al., PVLDB 18(3), 2024 (DOI 10.14778/3712221.3712227).
+The method follows the [2024 JSS scalability study](https://doi.org/10.1016/j.jss.2023.111879) with local workers instead of separate pods.
 
-**Status.** Spark (both modes) works end to end in a first smoke test (micro-batch: 30,000 of 30,000 events, none
-missing, none repeated). Flink and Kafka Streams jobs, CPU/memory sampling, the failure test and the sweep
-automation are written and unit-tested where possible, but **not yet run on the laptop**. There are **no benchmark
-results yet**. See [PROGRESS.md](PROGRESS.md) and [docs/DESIGN.md](docs/DESIGN.md).
+## Evidence and execution
+
+The original [smoke CSV](results/raw/smoke_check.csv) records one load point. Spark micro-batch, Flink and Kafka Streams returned every event. Spark continuous left two partitions unprocessed. The original latency values include readiness markers and must be excluded from comparisons.
+
+Run `./scripts/95_campaign.ps1` from the project in a Windows account with Docker access. The script replaces the benchmark topics trips-in and trips-out. Use a dedicated local broker. Keep the laptop powered and awake. Results go to a fresh directory under results/campaigns. Check the session transcript, per-run commands and failed or incomplete rows before drawing conclusions.
+
+The campaign pairs worker and partition counts. This measures their combined effect. RQ4 uses separately named trigger CSVs. The Spark file-stream window check emits a JSON record in window.log and uses complete output to retain the final open windows. The separate Kafka window mode uses append output with a watermark and requires event-time ordered input. Do not measure either with one-output-per-trip backlog.
 
 ## What runs where (laptop set-up)
 

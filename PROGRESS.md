@@ -1,4 +1,18 @@
-# Progress tracker
+# BD-31 experimental record
+
+## Evidence collected on the laptop
+
+- Original Docker smoke run completed all four configurations. Three met the backlog and correctness checks. Spark continuous missed 15,460 trips. See results/raw/smoke_check.csv and docs/diagnostics.md.
+- Maven packaged both Java jobs. All 17 stored cases matched. The updated fast suite passed 33 tests.
+- Static Spark and pandas counts agreed across 500,000 trips and 81,808 occupied pickup-zone windows. The streaming plan was constructed. This is a logic check only.
+
+## Outstanding evidence
+
+The corrected smoke runs, live window check, pilot, repeated sweep, crash tests and trigger comparison need results from scripts/95_campaign.ps1. Keep results separate from the original run. The report and slides describe the evidence available before the campaign.
+
+## Earlier planning record
+
+The checklist below predates the first four-engine run. Its status labels are historical.
 
 Legend: DONE = implemented and checked as described; CODE = written, not yet run on the laptop; TODO.
 
