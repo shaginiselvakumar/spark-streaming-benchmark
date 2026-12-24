@@ -13,7 +13,7 @@ def test_engine_commands_carry_cores_and_run_id():
     sp = engines.get("spark-continuous").start_cmd(4, "run1", duration_s=30)
     assert sp[:5] == ["docker", "compose", "exec", "-T", "spark"]
     assert sp[sp.index("--mode") + 1] == "continuous" and sp[sp.index("--cores") + 1] == "4"
-    assert sp[sp.index("--checkpoint") + 1] == "/ckpt/run1" and "--packages" in sp
+    assert sp[sp.index("--checkpoint") + 1] == "/ckpt/run1" and ("--packages" in sp or "--jars" in sp)
     fl = engines.get("flink").start_cmd(2, "run2")
     assert "bd31.FlinkTripJob" in fl and fl[fl.index("--parallelism") + 1] == "2" and "bd31-flink-run2" in fl
     ks = engines.get("kstreams").start_cmd(3, "run3")

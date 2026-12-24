@@ -9,7 +9,15 @@ Start-Transcript -Path ("results/campaigns/session-{0}.txt" -f (Get-Date -Format
 try {
     .\.venv\Scripts\python.exe -m pytest -q tests --ignore=tests/test_spark.py --ignore=tests/test_golden.py
     if ($LASTEXITCODE) {throw 'Unit test failure'}
-    .\scripts\05_build_engines.ps1
+    .\.venv\Scripts\python.exe scripts/cache_spark.py
+    if ($LASTEXITCODE) {throw 'Spark connector verification failed'}
+    $jar = Get-Item engines/target/bd31-engines.jar -ErrorAction SilentlyContinue
+    $sources = @(Get-ChildItem engines/src -Recurse -File) + @(Get-Item engines/pom.xml)
+    if (!$jar -or ($sources | Where-Object LastWriteTimeUtc -gt $jar.LastWriteTimeUtc)) {
+        .\scripts\05_build_engines.ps1
+    } else {
+        Write-Host 'Using existing Java build. No engine sources have changed.'
+    }
     docker compose up -d kafka
     if ($LASTEXITCODE) {throw 'Kafka startup failed'}
     Start-Sleep -Seconds 20

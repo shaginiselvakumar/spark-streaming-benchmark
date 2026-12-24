@@ -6,6 +6,8 @@ of parallel workers given to that process: Spark local[N], Flink parallelism N, 
 threads. Kill = SIGKILL of the whole container (like a crashed pod), then the container is started again.
 """
 from dataclasses import dataclass
+from pathlib import Path
+import json
 
 def partitions_for(key, cores, requested=None):
     """Match partitions to workers by default across all engines."""
@@ -31,8 +33,15 @@ class Engine:
                   out_topic: str = "trips-out", duration_s: int = 0, trigger: str = "1 second") -> list[str]:
         base = ["docker", "compose", "exec", "-T", self.service]
         if self.engine == "spark":
-            return base + ["/opt/spark/bin/spark-submit", "--packages", SPARK_PACKAGE,
-                           "--conf", "spark.jars.ivy=/tmp/.ivy2", "/opt/bd31/src/bd31/spark_job.py",
+            lock = Path("scripts/spark-jars.json")
+            folder = Path("engines/target/spark-jars")
+            names = list(json.loads(lock.read_text())) if lock.exists() else []
+            if names and all((folder / n).is_file() for n in names):
+                jars = ",".join("/opt/bd31/engines/target/spark-jars/" + n for n in names)
+                deps = ["--jars", jars]
+            else:
+                deps = ["--packages", SPARK_PACKAGE, "--conf", "spark.jars.ivy=/tmp/.ivy2"]
+            return base + ["/opt/spark/bin/spark-submit", *deps, "/opt/bd31/src/bd31/spark_job.py",
                            "--mode", self.mode, "--source", "kafka", "--sink", "kafka",
                            "--bootstrap", bootstrap, "--in-topic", in_topic, "--out-topic", out_topic,
                            "--cores", str(cores), "--trigger", trigger, "--starting-offsets", "earliest",
