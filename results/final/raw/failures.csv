@@ -1,0 +1,5 @@
+experiment_id,started_utc,engine,mode,instances,rate,kill_at_s,down_s,sent,expected,received_unique,missing,duplicates,unparseable,outage_ms,restart_to_first_output_ms,latency_p99_ms,status,notes
+466479c3,2026-12-24T12:55:37+00:00,spark,continuous,2,1000,40,5,150000,150000,150000,0,570,0,19638,13823,18563.0,ok,
+b463dc39,2026-12-24T12:59:16+00:00,spark,micro-batch,2,1000,40,5,150000,150000,150000,0,0,0,20219,14321,19222.1,ok,
+f9634d95,2026-12-24T13:03:00+00:00,flink,-,2,1000,40,5,150000,150000,150000,0,301,0,22219,16240,20562.0,ok,
+75be88dd,2026-12-24T13:06:46+00:00,kstreams,-,2,1000,40,5,150000,150000,150000,0,677,0,47129,40829,45493.0,ok,

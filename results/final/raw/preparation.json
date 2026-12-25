@@ -1,0 +1,16 @@
+{
+  "rows_in": 2964624,
+  "removed": {
+    "r1_missing_required_value": 0,
+    "r2_pickup_outside_month": 18,
+    "r3_dropoff_not_after_pickup": 870,
+    "r4_duration_over_6h": 1772,
+    "r5_distance_out_of_range": 59650,
+    "r6_fare_out_of_range": 34546,
+    "r7_nonpositive_total_or_negative_tip": 0
+  },
+  "rows_out": 2867768,
+  "rows_out_after_max_rows": 500000,
+  "input_file": "yellow_tripdata_2024-01.parquet",
+  "output_file": "data\\processed\\trips_clean.parquet"
+}

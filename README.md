@@ -5,6 +5,15 @@ Streaming (micro-batch and continuous mode) can sustain for a given number of in
 Flink and Kafka Streams, using the load-capacity / resource-demand idea of the Theodolite method.
 The method follows the [2024 JSS scalability study](https://doi.org/10.1016/j.jss.2023.111879) with local workers instead of separate pods.
 
+## Final results for Team 31
+
+[Final report](docs/BD31-Final-Report.docx) · [PowerPoint](docs/BD31-Final-Presentation.pptx) · [Audited results and reproduction steps](results/final/README.md)
+
+The laptop campaign finished on 25 December 2026. All four configurations passed the highest target of 32,000 events/s with one worker. The test did not find maximum capacity. The final analysis uses 280 passing sweep steps and records two interruption-affected attempts and six skipped steps separately. The bounded Spark window check matched all 81,808 groups.
+
+![Median one-worker p99 by target rate](results/final/figures/latency.png)
+
+
 ## Evidence and execution
 
 The original [smoke CSV](results/raw/smoke_check.csv) records one load point. Spark micro-batch, Flink and Kafka Streams returned every event. Spark continuous left two partitions unprocessed. The original latency values include readiness markers and must be excluded from comparisons.

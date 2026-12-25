@@ -1,0 +1,289 @@
+engine,workers,repeat,target,experiment_id,finding
+Spark micro-batch,1,1,250,00774b77,pass
+Spark micro-batch,1,1,500,2f1a8135,pass
+Spark micro-batch,1,1,1000,12734f9c,pass
+Spark micro-batch,1,1,2000,415358c4,pass
+Spark micro-batch,1,1,4000,43eb5357,pass
+Spark micro-batch,1,1,8000,e8d10257,pass
+Spark micro-batch,1,1,16000,fe7c8080,pass
+Spark micro-batch,1,1,32000,0bb1d29a,pass
+Spark micro-batch,1,2,250,21a21d1f,pass
+Spark micro-batch,1,2,500,ce0f73d4,pass
+Spark micro-batch,1,2,1000,15ebc747,pass
+Spark micro-batch,1,2,2000,6b57891a,pass
+Spark micro-batch,1,2,4000,24062115,pass
+Spark micro-batch,1,2,8000,1b857381,pass
+Spark micro-batch,1,2,16000,e6c9d475,pass
+Spark micro-batch,1,2,32000,a2711f2d,pass
+Spark micro-batch,1,3,250,b7591820,pass
+Spark micro-batch,1,3,500,3cf2fa8b,pass
+Spark micro-batch,1,3,1000,aaef165d,pass
+Spark micro-batch,1,3,2000,b4ed6259,pass
+Spark micro-batch,1,3,4000,0ac20ee6,pass
+Spark micro-batch,1,3,8000,ae4e1a5a,pass
+Spark micro-batch,1,3,16000,f3891531,pass
+Spark micro-batch,1,3,32000,4efc0923,pass
+Spark micro-batch,2,1,250,fc643874,pass
+Spark micro-batch,2,1,500,6a64aff6,pass
+Spark micro-batch,2,1,1000,8b5b83d6,pass
+Spark micro-batch,2,1,2000,9a9c12d1,pass
+Spark micro-batch,2,1,4000,b52640cb,pass
+Spark micro-batch,2,1,8000,bc01594c,pass
+Spark micro-batch,2,1,16000,1f65caae,pass
+Spark micro-batch,2,1,32000,4d355e5c,pass
+Spark micro-batch,2,2,250,81d88294,pass
+Spark micro-batch,2,2,500,da5384fb,pass
+Spark micro-batch,2,2,1000,31f7d38a,pass
+Spark micro-batch,2,2,2000,619a43f7,pass
+Spark micro-batch,2,2,4000,ad04534a,pass
+Spark micro-batch,2,2,8000,5f64dda8,pass
+Spark micro-batch,2,2,16000,93e41c52,pass
+Spark micro-batch,2,2,32000,b6e0a0de,pass
+Spark micro-batch,2,3,250,0ca14760,pass
+Spark micro-batch,2,3,500,1694e06f,pass
+Spark micro-batch,2,3,1000,c570f841,pass
+Spark micro-batch,2,3,2000,a365a00f,pass
+Spark micro-batch,2,3,4000,5862f355,pass
+Spark micro-batch,2,3,8000,ae3b3adc,pass
+Spark micro-batch,2,3,16000,7ec135a9,pass
+Spark micro-batch,2,3,32000,e9f0cd4e,pass
+Spark micro-batch,4,1,250,070dc87c,pass
+Spark micro-batch,4,1,500,e9c7a2c4,pass
+Spark micro-batch,4,1,1000,11056a69,pass
+Spark micro-batch,4,1,2000,4b5e95e4,pass
+Spark micro-batch,4,1,4000,f89ac0fc,pass
+Spark micro-batch,4,1,8000,2317a126,pass
+Spark micro-batch,4,1,16000,7bbce51f,pass
+Spark micro-batch,4,1,32000,53cfbd6f,pass
+Spark micro-batch,4,2,250,948ed093,pass
+Spark micro-batch,4,2,500,ccaa026c,pass
+Spark micro-batch,4,2,1000,0b4f6596,pass
+Spark micro-batch,4,2,2000,009a0af5,pass
+Spark micro-batch,4,2,4000,95c31d1b,pass
+Spark micro-batch,4,2,8000,0e508672,pass
+Spark micro-batch,4,2,16000,d085b5d7,pass
+Spark micro-batch,4,2,32000,4dca02cd,pass
+Spark micro-batch,4,3,250,f52a11be,pass
+Spark micro-batch,4,3,500,b2486d92,pass
+Spark micro-batch,4,3,1000,d11c3305,pass
+Spark micro-batch,4,3,2000,58874c47,pass
+Spark micro-batch,4,3,4000,2f563535,pass
+Spark micro-batch,4,3,8000,bec84e66,pass
+Spark micro-batch,4,3,16000,e88a2f6e,pass
+Spark micro-batch,4,3,32000,ee1e7f34,pass
+Spark continuous,1,1,250,61bcb1f5,pass
+Spark continuous,1,1,500,d0ec2cb8,pass
+Spark continuous,1,1,1000,98e958cb,pass
+Spark continuous,1,1,2000,0421828f,pass
+Spark continuous,1,1,4000,0acff629,pass
+Spark continuous,1,1,8000,a4140e02,pass
+Spark continuous,1,1,16000,24453a1f,pass
+Spark continuous,1,1,32000,f4a1af9a,pass
+Spark continuous,1,2,250,28856c6a,pass
+Spark continuous,1,2,500,08e1973e,pass
+Spark continuous,1,2,1000,93e2f319,pass
+Spark continuous,1,2,2000,1dd39013,pass
+Spark continuous,1,2,4000,e48ef7c2,pass
+Spark continuous,1,2,8000,02c2fb19,pass
+Spark continuous,1,2,16000,b33dba75,pass
+Spark continuous,1,2,32000,d255d27a,pass
+Spark continuous,1,3,250,4b77cd4a,pass
+Spark continuous,1,3,500,ea5b346b,pass
+Spark continuous,1,3,1000,4be2f436,pass
+Spark continuous,1,3,2000,97b4a326,pass
+Spark continuous,1,3,4000,2da8fa0b,pass
+Spark continuous,1,3,8000,1e1b4276,pass
+Spark continuous,1,3,16000,d85af539,pass
+Spark continuous,1,3,32000,70eeafef,pass
+Spark continuous,2,1,250,a14d4801,pass
+Spark continuous,2,1,500,b969c5fe,pass
+Spark continuous,2,1,1000,4542feb3,pass
+Spark continuous,2,1,2000,5a50b9bd,pass
+Spark continuous,2,1,4000,56a3a81a,pass
+Spark continuous,2,1,8000,51911865,pass
+Spark continuous,2,1,16000,64466e4e,pass
+Spark continuous,2,1,32000,c690f726,pass
+Spark continuous,2,2,250,a5b51fdd,pass
+Spark continuous,2,2,500,52277698,pass
+Spark continuous,2,2,1000,533453c3,pass
+Spark continuous,2,2,2000,c1168d3d,pass
+Spark continuous,2,2,4000,ac4d490d,pass
+Spark continuous,2,2,8000,b8713ec1,pass
+Spark continuous,2,2,16000,01906ace,pass
+Spark continuous,2,2,32000,bff2e1d4,pass
+Spark continuous,2,3,250,ac790147,pass
+Spark continuous,2,3,500,39a42f83,pass
+Spark continuous,2,3,1000,a9dd69aa,pass
+Spark continuous,2,3,2000,4aa3dfa2,pass
+Spark continuous,2,3,4000,00ad287b,pass
+Spark continuous,2,3,8000,02c4e45a,pass
+Spark continuous,2,3,16000,c4ede416,pass
+Spark continuous,2,3,32000,3253d2a4,pass
+Spark continuous,4,1,250,9bf91ad6,pass
+Spark continuous,4,1,500,8ef30e51,pass
+Spark continuous,4,1,1000,908efe70,pass
+Spark continuous,4,1,2000,4bab0890,pass
+Spark continuous,4,1,4000,303db16a,pass
+Spark continuous,4,1,8000,100395ba,pass
+Spark continuous,4,1,16000,4c46fa8b,pass
+Spark continuous,4,1,32000,94058b35,pass
+Spark continuous,4,2,250,6628dddc,pass
+Spark continuous,4,2,500,bfb3d4ee,pass
+Spark continuous,4,2,1000,416893c6,pass
+Spark continuous,4,2,2000,51838e3d,pass
+Spark continuous,4,2,4000,b4a90410,pass
+Spark continuous,4,2,8000,718fcbb2,pass
+Spark continuous,4,2,16000,1a645f41,pass
+Spark continuous,4,2,32000,4621a945,pass
+Spark continuous,4,3,250,cccd5bf8,pass
+Spark continuous,4,3,500,1f8c2fad,pass
+Spark continuous,4,3,1000,b592d35f,pass
+Spark continuous,4,3,2000,06fa17f9,pass
+Spark continuous,4,3,4000,34c7e52c,pass
+Spark continuous,4,3,8000,d63d33be,pass
+Spark continuous,4,3,16000,d66efec2,pass
+Spark continuous,4,3,32000,9661d717,pass
+Flink,1,1,250,ee2743c4,pass
+Flink,1,1,500,2008efff,pass
+Flink,1,1,1000,33be857d,pass
+Flink,1,1,2000,88a0fdb9,pass
+Flink,1,1,4000,09477aa1,pass
+Flink,1,1,8000,dc1125fb,pass
+Flink,1,1,16000,319b75e7,pass
+Flink,1,1,32000,36770b1a,pass
+Flink,1,2,250,8140f51d,pass
+Flink,1,2,500,28018642,pass
+Flink,1,2,1000,f3e9a1fd,pass
+Flink,1,2,2000,f5da83e9,pass
+Flink,1,2,4000,1f27b05c,pass
+Flink,1,2,8000,eb2d31d3,pass
+Flink,1,2,16000,21d10f3e,pass
+Flink,1,2,32000,3872b552,pass
+Flink,1,3,250,eb3367b4,pass
+Flink,1,3,500,cff43c2c,pass
+Flink,1,3,1000,92007079,pass
+Flink,1,3,2000,43a5a71b,pass
+Flink,1,3,4000,ebd53d21,pass
+Flink,1,3,8000,cc062a39,pass
+Flink,1,3,16000,1617504e,pass
+Flink,1,3,32000,cebcf2ac,pass
+Flink,2,1,250,1383c163,pass
+Flink,2,1,500,25e4a97a,pass
+Flink,2,1,1000,17edc3a0,pass
+Flink,2,1,2000,41240ebe,pass
+Flink,2,1,4000,ba6127fd,pass
+Flink,2,1,8000,cb5c4f0e,pass
+Flink,2,1,16000,2e256e48,pass
+Flink,2,1,32000,5c316f73,pass
+Flink,2,2,250,310df1a3,pass
+Flink,2,2,500,0ae89f33,pass
+Flink,2,2,1000,a185c1c2,pass
+Flink,2,2,2000,70f449fa,pass
+Flink,2,2,4000,3425df61,pass
+Flink,2,2,8000,997c4112,pass
+Flink,2,2,16000,44f6729d,pass
+Flink,2,2,32000,43b2b32f,pass
+Flink,2,3,250,8470d572,pass
+Flink,2,3,500,ff6e8c26,pass
+Flink,2,3,1000,2f647207,pass
+Flink,2,3,2000,7afcd552,pass
+Flink,2,3,4000,871cf1dd,pass
+Flink,2,3,8000,764d4c5d,pass
+Flink,2,3,16000,6c9589d8,pass
+Flink,2,3,32000,d416c6dc,pass
+Flink,4,1,250,b101fb15,pass
+Flink,4,1,500,713f6f2d,pass
+Flink,4,1,1000,0924f7b8,pass
+Flink,4,1,2000,ff03225e,pass
+Flink,4,1,4000,313efc8d,pass
+Flink,4,1,8000,a3e5bc43,pass
+Flink,4,1,16000,789e9785,pass
+Flink,4,1,32000,d8473636,pass
+Flink,4,2,250,5d12cd76,pass
+Flink,4,2,500,3c861314,pass
+Flink,4,2,1000,ee034444,pass
+Flink,4,2,2000,95a858d4,pass
+Flink,4,2,4000,ecae6ad1,pass
+Flink,4,2,8000,da4602e7,pass
+Flink,4,2,16000,e33dcca5,pass
+Flink,4,2,32000,9d5ead44,pass
+Flink,4,3,250,6f7ca992,pass
+Flink,4,3,500,6bba3ef8,pass
+Flink,4,3,1000,d9a32874,pass
+Flink,4,3,2000,705159e6,pass
+Flink,4,3,4000,a35a75ff,pass
+Flink,4,3,8000,f8cebb05,pass
+Flink,4,3,16000,a1b4877b,pass
+Flink,4,3,32000,e969010a,pass
+Kafka Streams,1,1,250,69b76303,pass
+Kafka Streams,1,1,500,da7d23c5,pass
+Kafka Streams,1,1,1000,ef1e29a3,pass
+Kafka Streams,1,1,2000,a979503c,pass
+Kafka Streams,1,1,4000,4f31ce19,pass
+Kafka Streams,1,1,8000,102d0855,pass
+Kafka Streams,1,1,16000,af36d31b,pass
+Kafka Streams,1,1,32000,b091c3a1,pass
+Kafka Streams,1,2,250,1d683526,pass
+Kafka Streams,1,2,500,cd502ad2,pass
+Kafka Streams,1,2,1000,9659890d,pass
+Kafka Streams,1,2,2000,1bfb2f62,pass
+Kafka Streams,1,2,4000,05d6b276,pass
+Kafka Streams,1,2,8000,413ed7f0,pass
+Kafka Streams,1,2,16000,d0bf8a0a,pass
+Kafka Streams,1,2,32000,7032ef82,pass
+Kafka Streams,1,3,250,dc1feca1,pass
+Kafka Streams,1,3,500,4618b59d,pass
+Kafka Streams,1,3,1000,7477ea30,pass
+Kafka Streams,1,3,2000,980ce75b,pass
+Kafka Streams,1,3,4000,8af4d5b7,pass
+Kafka Streams,1,3,8000,6fe8df63,pass
+Kafka Streams,1,3,16000,e8d6e1bf,pass
+Kafka Streams,1,3,32000,25649b16,pass
+Kafka Streams,2,1,250,303d9ccc,pass
+Kafka Streams,2,1,500,bf9d9946,pass
+Kafka Streams,2,1,1000,cdf67782,pass
+Kafka Streams,2,1,2000,2a975486,pass
+Kafka Streams,2,1,4000,ef49fab5,pass
+Kafka Streams,2,1,8000,0d45e21b,pass
+Kafka Streams,2,1,16000,3c9f8e7a,pass
+Kafka Streams,2,1,32000,a6359229,pass
+Kafka Streams,2,2,250,6c5ea1eb,metadata timeout
+Kafka Streams,2,2,500,abfaaca1,post-timeout overlap
+Kafka Streams,2,2,1000,,not run
+Kafka Streams,2,2,2000,,not run
+Kafka Streams,2,2,4000,,not run
+Kafka Streams,2,2,8000,,not run
+Kafka Streams,2,2,16000,,not run
+Kafka Streams,2,2,32000,,not run
+Kafka Streams,2,3,250,d9604096,pass
+Kafka Streams,2,3,500,c0b9d974,pass
+Kafka Streams,2,3,1000,673311ab,pass
+Kafka Streams,2,3,2000,76443227,pass
+Kafka Streams,2,3,4000,6987a797,pass
+Kafka Streams,2,3,8000,e1ff9f8a,pass
+Kafka Streams,2,3,16000,00cf9f08,pass
+Kafka Streams,2,3,32000,02fed87a,pass
+Kafka Streams,4,1,250,85d014ad,pass
+Kafka Streams,4,1,500,fcee7616,pass
+Kafka Streams,4,1,1000,9974f09d,pass
+Kafka Streams,4,1,2000,8eda3d4d,pass
+Kafka Streams,4,1,4000,f013ea3f,pass
+Kafka Streams,4,1,8000,69a2ff66,pass
+Kafka Streams,4,1,16000,05dda831,pass
+Kafka Streams,4,1,32000,4f2fdf48,pass
+Kafka Streams,4,2,250,63009232,pass
+Kafka Streams,4,2,500,f0ad2f0b,pass
+Kafka Streams,4,2,1000,b247a5b1,pass
+Kafka Streams,4,2,2000,c6bc8420,pass
+Kafka Streams,4,2,4000,866e0986,pass
+Kafka Streams,4,2,8000,f0b45429,pass
+Kafka Streams,4,2,16000,75ca9f75,pass
+Kafka Streams,4,2,32000,5cadfaa3,pass
+Kafka Streams,4,3,250,47d3eb5d,pass
+Kafka Streams,4,3,500,d32aa133,pass
+Kafka Streams,4,3,1000,0790b43e,pass
+Kafka Streams,4,3,2000,ec4cd61e,pass
+Kafka Streams,4,3,4000,c44039b2,pass
+Kafka Streams,4,3,8000,bd12a47c,pass
+Kafka Streams,4,3,16000,0fa48199,pass
+Kafka Streams,4,3,32000,d3cad8c5,pass

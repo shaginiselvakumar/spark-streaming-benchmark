@@ -1,0 +1,33 @@
+engine,target,minimum_tested_workers
+Spark micro-batch,250,1
+Spark micro-batch,500,1
+Spark micro-batch,1000,1
+Spark micro-batch,2000,1
+Spark micro-batch,4000,1
+Spark micro-batch,8000,1
+Spark micro-batch,16000,1
+Spark micro-batch,32000,1
+Spark continuous,250,1
+Spark continuous,500,1
+Spark continuous,1000,1
+Spark continuous,2000,1
+Spark continuous,4000,1
+Spark continuous,8000,1
+Spark continuous,16000,1
+Spark continuous,32000,1
+Flink,250,1
+Flink,500,1
+Flink,1000,1
+Flink,2000,1
+Flink,4000,1
+Flink,8000,1
+Flink,16000,1
+Flink,32000,1
+Kafka Streams,250,1
+Kafka Streams,500,1
+Kafka Streams,1000,1
+Kafka Streams,2000,1
+Kafka Streams,4000,1
+Kafka Streams,8000,1
+Kafka Streams,16000,1
+Kafka Streams,32000,1

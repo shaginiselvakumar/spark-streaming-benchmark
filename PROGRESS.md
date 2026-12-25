@@ -1,14 +1,15 @@
 # BD-31 experimental record
 
-## Evidence collected on the laptop
+## Final results for Team 31
 
-- Original Docker smoke run completed all four configurations. Three met the backlog and correctness checks. Spark continuous missed 15,460 trips. See results/raw/smoke_check.csv and docs/diagnostics.md.
-- Maven packaged both Java jobs. All 17 stored cases matched. The updated fast suite passed 33 tests.
-- Static Spark and pandas counts agreed across 500,000 trips and 81,808 occupied pickup-zone windows. The streaming plan was constructed. This is a logic check only.
+[Final report](docs/BD31-Final-Report.docx) · [PowerPoint](docs/BD31-Final-Presentation.pptx) · [Audited results and reproduction steps](results/final/README.md)
 
-## Outstanding evidence
+The laptop campaign finished on 25 December 2026. All four configurations passed the highest target of 32,000 events/s with one worker. The test did not find maximum capacity. The final analysis uses 280 passing sweep steps and records two interruption-affected attempts and six skipped steps separately. The bounded Spark window check matched all 81,808 groups.
 
-The corrected smoke runs, live window check, pilot, repeated sweep, crash tests and trigger comparison need results from scripts/95_campaign.ps1. Keep results separate from the original run. The report and slides describe the evidence available before the campaign.
+![Median one-worker p99 by target rate](results/final/figures/latency.png)
+
+
+All 33 fast tests and 17 stored comparison cases passed. The corrected smoke tests, pilots, recovery tests, trigger tests and three sweep repetitions finished. See the coverage table for the incomplete Kafka Streams repeat. The earlier evidence documents describe the pre-correction run.
 
 ## Earlier planning record
 

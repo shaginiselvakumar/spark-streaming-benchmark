@@ -1,0 +1,5 @@
+engine,sent,missing,duplicates,duplicate_pct,gap_s,restart_s
+Spark continuous,150000,0,570,0.38,19.638,13.823
+Spark micro-batch,150000,0,0,0.0,20.219,14.321
+Flink,150000,0,301,0.2007,22.219,16.24
+Kafka Streams,150000,0,677,0.4513,47.129,40.829

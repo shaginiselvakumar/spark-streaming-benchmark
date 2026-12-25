@@ -1,0 +1,13 @@
+engine,workers,repeat_1,repeat_2,repeat_3,median_best,at_grid_top,usable_repeats
+Spark micro-batch,1,32000,32000,32000,32000,3,3
+Spark micro-batch,2,32000,32000,32000,32000,3,3
+Spark micro-batch,4,32000,32000,32000,32000,3,3
+Spark continuous,1,32000,32000,32000,32000,3,3
+Spark continuous,2,32000,32000,32000,32000,3,3
+Spark continuous,4,32000,32000,32000,32000,3,3
+Flink,1,32000,32000,32000,32000,3,3
+Flink,2,32000,32000,32000,32000,3,3
+Flink,4,32000,32000,32000,32000,3,3
+Kafka Streams,1,32000,32000,32000,32000,3,3
+Kafka Streams,2,32000,,32000,32000.0,2,2
+Kafka Streams,4,32000,32000,32000,32000,3,3
