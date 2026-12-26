@@ -1,0 +1,77 @@
+19:57:08  BD-31 dashboard verification 20261226-195708
+19:57:10  Starting Docker Desktop
+19:57:23  Linux engine linux 29.10.2
+19:57:24  Docker Compose version v5.8.1
+19:57:25  spark-microbatch-smoke 1000 events/s, 2 workers, 30 seconds
+19:57:25  Loading taxi trips sent 0 unique 0 pending 0
+19:57:26  Connecting to Docker sent 0 unique 0 pending 0
+19:57:27  Starting Kafka sent 0 unique 0 pending 0
+19:57:39  Waiting for engine output sent 0 unique 0 pending 0
+19:57:52  Running sent 343 unique 0 pending 343
+19:58:27  Complete sent 30000 unique 30000 pending 0
+19:58:27  PASS spark-microbatch-smoke duplicates 0 CPU/memory samples True restart to output ms -
+19:58:27  spark-continuous-smoke 1000 events/s, 2 workers, 30 seconds
+19:58:27  Loading taxi trips sent 0 unique 0 pending 0
+19:58:28  Connecting to Docker sent 0 unique 0 pending 0
+19:58:29  Starting Kafka sent 0 unique 0 pending 0
+19:58:29  Waiting for engine output sent 0 unique 0 pending 0
+19:58:41  Running sent 250 unique 70 pending 180
+19:59:15  Complete sent 30000 unique 30000 pending 0
+19:59:15  PASS spark-continuous-smoke duplicates 0 CPU/memory samples True restart to output ms -
+19:59:15  flink-smoke 1000 events/s, 2 workers, 30 seconds
+19:59:15  Loading taxi trips sent 0 unique 0 pending 0
+19:59:15  Connecting to Docker sent 0 unique 0 pending 0
+19:59:16  Starting Kafka sent 0 unique 0 pending 0
+19:59:16  Waiting for engine output sent 0 unique 0 pending 0
+19:59:34  Running sent 390 unique 312 pending 78
+20:00:07  Complete sent 30000 unique 30000 pending 0
+20:00:07  PASS flink-smoke duplicates 0 CPU/memory samples True restart to output ms -
+20:00:07  kstreams-smoke 1000 events/s, 2 workers, 30 seconds
+20:00:07  Loading taxi trips sent 0 unique 0 pending 0
+20:00:08  Starting Kafka sent 0 unique 0 pending 0
+20:00:08  Waiting for engine output sent 0 unique 0 pending 0
+20:00:13  Running sent 218 unique 137 pending 81
+20:00:47  Complete sent 30000 unique 30000 pending 0
+20:00:47  PASS kstreams-smoke duplicates 0 CPU/memory samples True restart to output ms -
+20:00:47  spark-microbatch-recovery 1000 events/s, 2 workers, 150 seconds
+20:00:47  Loading taxi trips sent 0 unique 0 pending 0
+20:00:48  Connecting to Docker sent 0 unique 0 pending 0
+20:00:48  Starting Kafka sent 0 unique 0 pending 0
+20:00:49  Waiting for engine output sent 0 unique 0 pending 0
+20:00:59  Running sent 422 unique 16 pending 406
+20:01:39  Crashed sent 40952 unique 40234 pending 718
+20:01:45  Restarting sent 46577 unique 40234 pending 6343
+20:01:56  Running sent 57906 unique 40998 pending 16908
+20:03:33  Complete sent 150000 unique 150000 pending 0
+20:03:33  PASS spark-microbatch-recovery duplicates 0 CPU/memory samples True restart to output ms 11593
+20:03:33  spark-continuous-recovery 1000 events/s, 2 workers, 150 seconds
+20:03:33  Loading taxi trips sent 0 unique 0 pending 0
+20:03:38  Connecting to Docker sent 0 unique 0 pending 0
+20:03:38  Waiting for engine output sent 0 unique 0 pending 0
+20:03:49  Running sent 438 unique 328 pending 110
+20:04:30  Crashed sent 41000 unique 40484 pending 516
+20:04:36  Restarting sent 46578 unique 40484 pending 6094
+20:04:45  Running sent 56156 unique 40484 pending 15672
+20:06:23  Complete sent 150000 unique 150000 pending 0
+20:06:23  PASS spark-continuous-recovery duplicates 968 CPU/memory samples True restart to output ms 9988
+20:06:23  flink-recovery 1000 events/s, 2 workers, 150 seconds
+20:06:23  Loading taxi trips sent 0 unique 0 pending 0
+20:06:28  Connecting to Docker sent 0 unique 0 pending 0
+20:06:29  Waiting for engine output sent 0 unique 0 pending 0
+20:06:41  Running sent 266 unique 219 pending 47
+20:07:22  Crashed sent 40609 unique 40187 pending 422
+20:07:27  Restarting sent 46266 unique 40187 pending 6079
+20:07:38  Running sent 56906 unique 40481 pending 16425
+20:09:15  Complete sent 150000 unique 150000 pending 0
+20:09:15  PASS flink-recovery duplicates 812 CPU/memory samples True restart to output ms 10864
+20:09:15  kstreams-recovery 1000 events/s, 2 workers, 150 seconds
+20:09:15  Loading taxi trips sent 0 unique 0 pending 0
+20:09:16  Starting Kafka sent 0 unique 0 pending 0
+20:09:17  Waiting for engine output sent 0 unique 0 pending 0
+20:09:21  Running sent 452 unique 327 pending 125
+20:10:01  Crashed sent 40812 unique 40312 pending 500
+20:10:07  Restarting sent 46422 unique 40312 pending 6110
+20:10:47  Running sent 86937 unique 52021 pending 34916
+20:11:54  Complete sent 150000 unique 150000 pending 0
+20:11:54  PASS kstreams-recovery duplicates 342 CPU/memory samples True restart to output ms 40598
+20:11:54  8 of 8 trials passed. Recovery checks allow reported duplicates. Review the per-run JSON in checks\20261226-195708

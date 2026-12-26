@@ -1,0 +1,110 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>BD-31 · Stream lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#132c42;font:14px Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}header{background:#10283c;color:white}main,.bar{max-width:1300px;margin:auto;padding:20px 3%}.bar,.row,nav,.controls,.flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bar{padding-block:15px}.brand{background:#7ee5c9;color:#113648;border-radius:8px;font:bold 15px monospace;padding:10px}nav{margin-left:auto;gap:4px}button,select{font:600 14px Segoe UI,Arial;padding:10px 13px;border-radius:7px;border:1px solid #ccd6df;background:white;color:inherit;cursor:pointer}button:hover:enabled{filter:brightness(.92)}button:disabled,select:disabled{cursor:default;opacity:.47}nav button{background:transparent;color:#c8d5df;border:0}nav .on{background:#28465c;color:white}h1{font-size:29px;letter-spacing:-.9px;margin:4px 0}h2{font-size:16px;margin:0 0 10px}p,small,label,.muted{color:#526b7e;line-height:1.5}p{margin:5px 0 15px}.panel,article{border:1px solid #dbe4eb;border-radius:12px;background:white;padding:17px;min-width:0;overflow:auto}.controls{align-items:end;gap:10px}label{font-weight:600;font-size:12px}select{display:block;margin-top:5px}#start{background:#006f62;color:white;border-color:#006f62}#crash{color:#b13829}#status{margin-left:auto;color:#006457;background:#d8f5ec;padding:7px 13px;border-radius:20px;font-weight:bold;max-width:65%;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:13px 0}.two{grid-template-columns:1.5fr 1fr}article b{display:block;font-size:29px;letter-spacing:-1px;margin-top:5px}.flow{justify-content:center;gap:20px;background:#eaf3f6;padding:12px;border-radius:8px;margin-top:14px;font-weight:600}.flow span{color:#008879}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{padding:9px;text-align:right;border-bottom:1px solid #e8eef2}th{background:#f3f6f9;color:#4d6679}td:first-child,th:first-child{text-align:left}svg{width:100%;display:block}text{font:11px Segoe UI;fill:#496579}#events{line-height:2;font:13px/2 Consolas,monospace;overflow-wrap:anywhere}#msg{color:#ad352b}section[hidden]{display:none}#note{margin:10px 0 0}footer{color:#60768b;margin-top:20px}progress{width:100%;accent-color:#008d7b;height:6px}.tag{color:#007965;font-weight:bold;font-size:12px;letter-spacing:1.5px}a{color:#006b71}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}nav{margin:0}.flow{gap:6px}article b{font-size:22px}}
+</style>
+<header><div class=bar><div class=brand>BD-31</div><strong style="font-size:18px">Stream lab</strong><nav><button class=on>Live demo</button><button>Engine comparison</button><button>Recovery & triggers</button><button>Pickup windows</button><button id="review">Demo checks</button></nav></div></header>
+<main><div id=msg role=alert></div><section>
+<div class=row><h1>Taxi trip replay</h1><div id=status>Connecting…</div></div>
+<p>NYC Yellow Taxi · January 2024 &nbsp; / &nbsp; 500,000 cleaned trips</p>
+<div class=panel><div class=controls>
+<label>Processing mode<select id=key><option value=local>Python · local replay</option><option value=spark-microbatch>Spark micro-batch</option><option value=spark-continuous>Spark continuous</option><option value=flink>Apache Flink</option><option value=kstreams>Kafka Streams</option></select></label>
+<label>Events / s<select id=rate><option>250<option>500<option selected>1000<option>2000<option>4000</select></label>
+<label>Duration (s)<select id=duration><option>30<option selected>60<option>150</select></label>
+<label>Workers<select id=workers><option>1<option selected>2<option>4</select></label>
+<label>Trigger (s)<select id=trigger><option>0.5<option selected>1<option>2</select></label>
+<button id=start>▶ Start replay</button><button id=stop disabled>Stop</button><button id=crash disabled>Crash</button><button id=restart disabled>Restart</button></div>
+<p id=note></p><div class=flow id=flow></div></div>
+<div id=coach hidden class=panel style="margin-top:12px;border-left:5px solid #008377" role=status></div><div id=caption style="margin-top:14px" class=tag></div><progress value=0 id=progress></progress>
+<div class=grid id=cards></div>
+<div class="grid two"><div class=panel><h2>Unique output · events/s</h2><div id=through></div></div><div class=panel><h2>Output delay · p99 in ms</h2><div id=delay></div></div></div>
+<div class="grid two"><div class=panel><h2>Latest processed trips</h2><div id=trips></div></div><div class=panel><h2>Run log</h2><div id=events></div></div></div>
+<div class=grid id=extra></div><small id=explain></small>
+</section>
+<section hidden><div class=tag>RECORDED CAMPAIGN · 24–25 DEC 2026</div><h1>Engine comparison</h1><p>280 passing steps of 288 planned. One Kafka Streams repeat was interrupted. Values are medians across passing repeats.</p>
+<div class="panel controls"><label>Workers and partitions<select id=w><option>1<option>2<option>4</select></label><label>Target events / s<select id=t></select></label></div>
+<div class="grid two"><div class=panel><h2>Tail latency · p99 in ms</h2><div id=bars></div></div><div class=panel><h2>How to interpret the results</h2><p>Every configuration passed with one worker at every target. The highest rate tested was 32,000 events/s. The experiment did not find a saturation point.</p><p>CPU is measured relative to one core. A worker controls parallelism, while supporting threads can consume additional CPU.</p></div></div><div class=panel id=comp></div></section>
+<section hidden><div class=tag>RECORDED EXPERIMENTS</div><h1>Crash recovery</h1><p>One crash per engine · two workers · 1,000 events/s · 150 seconds · five seconds down</p><div class=panel id=recovery></div><div class="grid two"><div class=panel><h2>Extra copies after a crash</h2><div id=rb></div></div><div class=panel><h2>Did the stream recover?</h2><p>Every expected ID returned. Three configurations produced extra copies. One clean run cannot prove exactly-once delivery.</p><p>The output gap includes downtime. Restart delay begins at the restart request.</p></div></div>
+<h1>Spark micro-batch trigger</h1><p>Three trials per interval at 1,000 events/s. Shorter triggers reduced delay and used more CPU.</p><div class=panel id=triggerTable></div></section>
+<section hidden><div class=tag>EVENT TIME · CLEANED PARQUET</div><h1>Five-minute pickup windows</h1><p>Trips are grouped by pickup zone and the five-minute interval containing their pickup time. The cards show the recorded Spark validation. The table is recomputed from the source file in Python when the dashboard opens.</p><div class=grid id=windows></div><div class=panel><h2>20 busiest zone and time pairs</h2><div id=zones></div></div></section>
+<section hidden>
+<div class=tag>RECORDED DASHBOARD CHECKS · SEPARATE FROM THE RESEARCH CAMPAIGN</div>
+<div class=row><h1>Demo verification</h1><button id=refresh>Refresh results</button></div>
+<p id=summary>Loading checks…</p>
+<div id=checks class=panel></div>
+<div id=details hidden>
+<div class="grid two">
+<div class=panel><label>Inspect a recorded trial<select id=trial></select></label>
+<h2 style="margin-top:18px">Pending IDs over time</h2><div id=queue></div>
+<p id=peak></p></div>
+<div class=panel><h2>Recorded events</h2><div id=timeline style="white-space:pre-line;font:13px/1.8 Consolas,monospace"></div></div>
+</div><p>Each test used two workers at 1,000 events/s. Smoke tests required unique output with no duplicates. Recovery tests required a confirmed crash, resumed output and all expected IDs. Extra copies are counted separately. Restart delay starts when the restart was requested.</p>
+</div></section>
+<footer>Team 31 &nbsp; / &nbsp; Big Data Analytics &nbsp; · &nbsp; <a href="https://github.com/shaginiselvakumar/spark-streaming-benchmark/tree/5cefd6d93fc3f1cc5781a87688077cf4d92449c4/results/final" target=_blank rel=noopener>Campaign evidence ↗</a></footer></main>
+<script>
+const $=x=>document.getElementById(x),num=n=>n==null?'—':Number(n).toLocaleString('en-US'),html=(id,v)=>$(id).innerHTML=v,txt=(id,v)=>$(id).textContent=v;
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function table(id,cols,rows){html(id,'<table><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>')}
+function cards(id,items){html(id,items.map(([k,v])=>'<article><span class=muted>'+k+'</span><b>'+num(v)+'</b></article>').join(''))}
+function bars(id,data){let m=Math.max(...data.map(r=>r[1]));html(id,data.map(([name,n])=>'<div style="margin:15px 0">'+esc(name)+'<b style="float:right">'+num(n)+'</b><div style="height:9px;background:#eef3f7;margin-top:5px;border-radius:5px"><div style="border-radius:5px;height:100%;background:#068676;width:'+n*100/m+'%"></div></div></div>').join(''))}
+function line(id,data,k,color,full=false){
+let pts=full?data:data.slice(-120),m=Math.max(1,...pts.map(p=>p[k]||0)),lo=pts[0]?.[0]||0,hi=pts.at(-1)?.[0]||0,s='<svg viewBox="0 0 490 148">',path='',gap=true;
+for(let j=0;j<=2;j++){let y=16+52*j;s+='<path d="M52 '+y+' H480" stroke="#e0e7ee"/><text x="45" y="'+(y+4)+'" text-anchor="end">'+num(m*(2-j)/2)+'</text>'}
+for(let p of pts){if(p[k]==null){gap=true;continue}let x=52+426*(p[0]-lo)/Math.max(.5,hi-lo),y=120-104*p[k]/m;path+=(gap?'M':'L')+x+' '+y+' ';gap=false;s+='<circle cx="'+x+'" cy="'+y+'" r="1.7" fill="'+color+'"/>'}
+s+='<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2"/><text x="52" y="141">'+lo+' s</text><text x="478" y="141" text-anchor="end">'+hi+' s</text>';
+if(!pts.some(p=>p[k]!=null))s+='<text x="245" y="58" text-anchor="middle">Awaiting measurements</text>';html(id,s+'</svg>')}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!=j);document.querySelector('nav .on').className='';b.className='on'})
+let state={},busy=false,fields=['key','rate','duration','workers','trigger'];
+function controls(){
+let key=$('key').value,local=key=='local',active=state.active;
+fields.forEach(i=>$(i).disabled=active||busy);$('workers').disabled||=local;$('trigger').disabled||=key!='spark-microbatch';
+$('start').disabled=active||busy;$('stop').disabled=!active||busy;$('crash').disabled=local||!active||state.status!='Running'||state.sent>=state.rate*state.duration||busy;$('restart').disabled=local||!active||state.status!='Crashed'||busy;
+txt('note',local?'Local Python calculation on real trips. No Kafka or Spark. Timing measures only the local transformation.':'Uses Docker Desktop and isolated Kafka topics. Allow time for startup. Choose 150 seconds for a crash test, then restart promptly.');
+html('flow',(local?['Parquet','Python calculations','Trip results']:['Parquet','Kafka input',$('key').selectedOptions[0].text,'Kafka output','ID check']).join('<span>→</span>'))}
+$('key').onchange=controls;
+function render(s){
+if(s.active&&!state.active)fields.forEach(i=>$(i).value=s[i]);state=s;controls();
+if(location.hash=='#auto'){
+$('coach').hidden=false;
+let message='Preparing Spark and Kafka. The crash and restart will happen automatically.';
+if(s.status=='Running')message=s.restart_ms!=null?'Output resumed after '+(s.restart_ms/1000).toFixed(3)+' s. Watch pending IDs fall as Spark catches up.':'Kafka is receiving taxi trips. At 40,000 sent, the demo will crash only its Spark container.';
+if(['Crashing','Crashed'].includes(s.status))message='Spark is offline. Kafka keeps receiving trips. Restart follows five seconds after the crash.';
+if(['Launching','Restarting'].includes(s.status))message='Spark is restarting from its checkpoint. Pending IDs can still arrive.';
+if(!s.active)message=s.status=='Complete'&&s.restart_ms!=null?'Finished. '+num(s.unique)+' unique outputs, '+num(s.pending)+' missing and '+num(s.duplicates)+' duplicates. Restart to output: '+(s.restart_ms/1000).toFixed(3)+' s.':'See the run log for the current status.';
+txt('coach',message);
+if(s.active){$('crash').disabled=true;$('restart').disabled=true}
+}txt('status',s.status=='Running'&&s.sent>=s.rate*s.duration?'Draining output':s.status);$('progress').max=s.duration*s.rate;$('progress').value=s.sent;
+txt('caption',s.events.length?(s.active?'CURRENT RUN':'LAST RUN')+' · '+s.key+' · '+num(s.rate)+' events/s · '+s.duration+' s':'RUN METRICS');
+cards('cards',[['Sent',s.sent],['Unique outputs',s.unique],[s.status=='Complete'?'Missing at finish':'Pending IDs',s.pending],['Duplicates',s.duplicates]]);
+line('through',s.series,1,'#008377');line('delay',s.series,2,'#4258bc');
+txt('events',s.events.join('\n')||'Choose a mode and start replay.');$('events').style.whiteSpace='pre-line';
+if(s.samples.length)table('trips',['ID','From → To','Miles','Fare ($)','Seconds','mph','Tip %'],s.samples.map(x=>[x.seq,x.pu_location_id+' → '+x.do_location_id,x.trip_distance,x.fare_amount,x.duration_s,x.speed_mph,x.tip_pct]));else txt('trips','Waiting for the first trip.');
+html('extra','');['Pending IDs','Container CPU %','Memory · MB'].forEach((name,i)=>{if(i&&s.key=='local')return;let a=document.createElement('article');a.innerHTML='<h2>'+name+'</h2><div id="g'+i+'"></div>';$('extra').append(a);line('g'+i,s.series,i+3,'#16778a')});
+txt('explain','Charts show recent intervals, not campaign averages. Pending IDs can still arrive. '+(s.key=='local'?'Local delays use millisecond resolution and may read zero.':'Delay runs from generation to broker append. Crash and restart apply only to this demo.'))}
+async function poll(){try{let r=await fetch('/state');render(await r.json());if($('msg').textContent.startsWith('Disconnected'))txt('msg','')}catch(e){txt('msg','Disconnected. Check the demo terminal.')} }
+for(let op of ['start','stop','crash','restart'])$(op).onclick=async()=>{if(op=='crash'&&!confirm('Crash only this demo engine? Replay will continue until its time limit.'))return;let a={op};if(op=='start')for(let i of fields)a[i]=i=='key'?$(i).value:+$(i).value;busy=true;controls();try{let r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});txt('msg',(await r.json()).error||'')}finally{busy=false;await poll()}};
+poll();setInterval(poll,700);
+const labels={'spark-microbatch':'Spark micro-batch','spark-continuous':'Spark continuous',flink:'Apache Flink',kstreams:'Kafka Streams'};
+async function reviewChecks(){
+try{
+const data=await (await fetch('/checks')).json(),a=data.items||[];
+$('details').hidden=!a.length;
+if(!a.length){txt('summary','No completed trials available.');txt('checks','Run Verify-Demo.cmd, then refresh results.');return}
+txt('summary',data.date+' · '+a.filter(x=>x.outcome=='PASS').length+' passed · '+a.length+' of 8 trial records available');
+table('checks',['Engine','Trial','Result','Sent','Unique','Pending','Duplicates','Restart (s)'],a.map(x=>[labels[x.key],x.mode,x.outcome,num(x.sent),num(x.unique),num(x.pending),num(x.duplicates),x.restart_ms==null?'—':(x.restart_ms/1000).toFixed(3)]));
+const t=$('trial');t.replaceChildren();a.forEach((x,i)=>t.add(new Option(labels[x.key]+' · '+x.mode,i)));
+t.onchange=()=>{const x=a[+t.value];line('queue',x.series,3,'#08766b',true);txt('timeline',x.events.slice().reverse().join('\n'));txt('peak','Largest sampled queue: '+num(Math.max(0,...x.series.map(r=>r[3])))+' pending IDs. At finish: '+num(x.pending)+'.')};
+t.selectedIndex=location.hash=='#spark-recovery'?Math.max(0,a.findIndex(x=>x.key=='spark-microbatch'&&x.mode=='recovery')):a.length-1;t.onchange()
+}catch(e){txt('summary','Could not read checks. Restart the dashboard and refresh results.')}
+}
+$('review').addEventListener('click',reviewChecks);$('refresh').onclick=reviewChecks;
+fetch('/archive').then(r=>r.json()).then(d=>{
+for(let t of new Set(d.performance.map(x=>x.target)))$('t').add(new Option(num(t),t));$('t').value='32000';
+function compare(){let a=d.performance.filter(x=>x.target==$('t').value&&x.workers==$('w').value);bars('bars',a.map(x=>[x.engine,+x.latency_p99_ms]));table('comp',['Engine','Passes / planned','Input/s','p50 ms','p99 ms','CPU %','MB'],a.map(x=>[x.engine,x.passes+' / 3',...['achieved_rate','latency_p50_ms','latency_p99_ms','cpu_mean_pct','mem_mean_mb'].map(k=>num(x[k]))]))}
+$('w').onchange=$('t').onchange=compare;compare();
+table('recovery',['Engine','Sent','Missing','Duplicates','Gap (s)','Restart delay (s)'],d.recovery.map(x=>[x.engine,num(x.sent),x.missing,x.duplicates,x.gap_s,x.restart_s]));bars('rb',d.recovery.map(x=>[x.engine,+x.duplicates]));
+table('triggerTable',['Trigger ms','p50 ms','p99 ms','CPU %','MB'],d.trigger_summary.map(x=>[x.trigger_ms,x.latency_p50_ms,x.latency_p99_ms,x.cpu_mean_pct,x.mem_mean_mb].map(num)));
+let x=d.window;cards('windows',[['Trips counted',x.counted],['Zone-window pairs',x.groups],['Micro-batches',x.batches],['Mismatches',x.missing_or_wrong+x.extra_or_wrong]]);table('zones',['Window start','Pickup zone ID','Pickups'],d.zones)
+}).catch(e=>txt('msg','Saved results unavailable: '+e))
+if(location.hash=='#spark-recovery')$('review').click();
+</script></html>

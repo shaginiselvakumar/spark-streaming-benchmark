@@ -1,0 +1,23 @@
+BD-31  |  Stream lab
+
+Double-click Start-Demo.cmd. Keep the terminal open while presenting.
+The launcher uses the parent BD-31 repository, virtual environment, cleaned taxi file and recorded results. Keep the folder together. If moving the project, place BD31-Live directly inside the bd31 repository or set BD31_ROOT to that repository.
+
+1. Choose Python local replay, 1,000 events/s and 30 seconds. Start replay. The table shows actual taxi trips being transformed in Python. Local timing is in whole milliseconds and often reads zero. This proves the demo path, not Spark performance.
+
+2. For a Kafka run, choose Spark micro-batch, two workers, 1 second, 1,000 events/s and 150 seconds. Start replay. Wait for Running and increasing output before presenting. Docker Desktop may take several minutes to start. The other modes are Spark continuous, Flink and Kafka Streams. Run one at a time. Stop and wait for cleanup before changing settings.
+
+3. About 40 seconds into a Docker run, click Crash and confirm. Wait for Crashed, watch pending IDs increase, then click Restart. The generator keeps sending until its configured end. A restart reuses the run identity. Pending IDs are not confirmed losses. The demo waits for all IDs plus a short quiet period, or reports a drain timeout. Outputs after the observation period are not measured. Stop ends a run early. Do not report these screen readings as the formal campaign.
+
+4. Show Engine comparison, Recovery & triggers and Pickup windows. These tabs work without Docker. They show the published measurements and an independently computed table of the busiest five-minute zone windows. Historical results never update from demo runs.
+
+5. Stop replay, wait for Stopped or Complete, then press Ctrl+C in the launcher window. Closing the browser alone does not stop the server. The Kafka broker remains available. Engine logs for the last Docker launch are in engine.log. The demo uses a separate container and temporary topics per run. Avoid simultaneous academic benchmarks as they share resources.
+
+For a class presentation, rehearse Docker mode on the laptop before the session. If Docker cannot start, open Docker Desktop, wait for the Linux engine, then retry. Local replay and the saved comparisons remain available.
+
+Preflight before presenting
+Double-click Verify-Demo.cmd under your regular Windows account. It checks the local Docker Linux engine, starts Docker Desktop if needed, starts Kafka and runs four 30-second smoke trials followed by four 150-second crash trials. Allow at least 12 minutes for traffic plus engine startup and recovery. Keep the window open. Avoid simultaneous demo runs.
+Check Check-report.txt for 8 of 8 trials passed. Each recovery must actually stop the isolated container, resume output after restart, return every expected ID and record CPU and memory readings. Recovery duplicates are reported separately. Per-trial JSON and engine logs are saved in checks under the run timestamp. A missing report or an incomplete trial does not establish readiness.
+
+Demo checks tab
+Select a recorded trial to see its pending-ID curve and event log. Refresh results after verification finishes. For a short presentation, compare the Spark micro-batch and Spark continuous recovery traces. Explain the difference between a missing ID and an extra copy. This page reads the latest verification run. The Engine comparison and Recovery & triggers tabs refer to the separate research campaign.

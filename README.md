@@ -1,18 +1,59 @@
 # BD-31: Scalability benchmarking of Spark Structured Streaming as microservices
 
-Big Data Analytics project, Team 31. The project measures how many events per second Spark Structured
+Big Data Analytics · Team 31 · Shagini Selvakumar (individual project). The project measures how many events per second Spark Structured
 Streaming (micro-batch and continuous mode) can sustain for a given number of instances, and compares it with
 Flink and Kafka Streams, using the load-capacity / resource-demand idea of the Theodolite method.
 The method follows the [2024 JSS scalability study](https://doi.org/10.1016/j.jss.2023.111879) with local workers instead of separate pods.
 
 ## Final results for Team 31
 
-[Final report](docs/BD31-Final-Report.docx) · [PowerPoint](docs/BD31-Final-Presentation.pptx) · [Audited results and reproduction steps](results/final/README.md)
+[Final project report including the dashboard](docs/BD31-Final-Project-Report.docx) · [PowerPoint](docs/BD31-Final-Presentation.pptx) · [Audited results and reproduction steps](results/final/README.md)
 
 The laptop campaign finished on 25 December 2026. All four configurations passed the highest target of 32,000 events/s with one worker. The test did not find maximum capacity. The final analysis uses 280 passing sweep steps and records two interruption-affected attempts and six skipped steps separately. The bounded Spark window check matched all 81,808 groups.
 
 ![Median one-worker p99 by target rate](results/final/figures/latency.png)
 
+
+## Stream lab web dashboard
+
+[Dashboard source](BD31-Live/) · [Demo guide](BD31-Live/Demo-guide.txt) · [Verification report](BD31-Live/checks/20261226-195708/Check-report.txt) · [Live recovery trace](BD31-Live/live-runs/bd31-demo-465834422554.json)
+
+![Recorded Spark recovery and dashboard test results](BD31-Live/Spark-recovery.png)
+
+### Run on Windows
+
+Use Python 3.11 and Docker Desktop with the Linux engine. Download [January 2024 NYC yellow taxi records](https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet) into data/raw. From the repository root in PowerShell, prepare the environment once.
+
+~~~powershell
+.\scripts\00_setup.ps1
+.\.venv\Scripts\Activate.ps1
+.\scripts\20_preprocess.ps1 -InputFile data\raw\yellow_tripdata_2024-01.parquet -Month 2024-01 -MaxRows 500000
+.\scripts\05_build_engines.ps1
+python scripts/cache_spark.py
+~~~
+
+Choose one launcher at a time. Use a dedicated local broker on port 9094. Keep the terminal open and use the browser address printed at startup.
+
+| Launcher | Purpose |
+|---|---|
+| [Start-Demo.cmd](BD31-Live/Start-Demo.cmd) | Select Spark micro-batch, Spark continuous, Flink or Kafka Streams. The default Python replay runs locally and has no crash control. |
+| [Spark-Live.cmd](BD31-Live/Spark-Live.cmd) | Start a 150-second Spark micro-batch replay at 1,000 events/s with two workers. Crash the isolated demo engine after 40,000 sends and restart it five seconds later. |
+| [Verify-Demo.cmd](BD31-Live/Verify-Demo.cmd) | Run four smoke checks followed by four restart checks. Each run gets its own topics and engine container. |
+
+For manual recovery, choose a Docker engine and a 150-second duration. Click **Start replay**, wait for **Running** and increasing output, then click **Crash** and confirm. Once **Crashed** appears, wait five seconds and select **Restart**. Watch pending IDs drain. End the run before closing the server with Ctrl+C. Kafka remains available.
+
+### Dashboard evidence from 26 December 2026
+
+All eight checks passed. Each smoke trial returned 30,000 unique IDs with no duplicates. Recovery required complete ID coverage, a confirmed crash and resumed output. Extra copies are reported separately.
+
+| Recovery check | Unique IDs | Missing | Extra copies | Restart to output |
+|---|---:|---:|---:|---:|
+| Spark micro-batch | 150,000 | 0 | 0 | 11.593 s |
+| Spark continuous | 150,000 | 0 | 968 | 9.988 s |
+| Flink | 150,000 | 0 | 812 | 10.864 s |
+| Kafka Streams | 150,000 | 0 | 342 | 40.598 s |
+
+The separate automatic Spark demonstration resumed output in **7.798 seconds** and finished with 150,000 unique IDs, zero missing and zero extra copies. These are individual observations, not an exactly-once guarantee. The [eight trial records](BD31-Live/checks/20261226-195708/) and automatic replay are separate from the December 24–25 research campaign. The report cites the earlier campaign revision for reproducibility.
 
 ## Evidence and execution
 
